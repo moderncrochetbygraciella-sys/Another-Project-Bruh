@@ -1,0 +1,24 @@
+[build]
+  command = "npm run build"
+  publish = "dist/client"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Option A (Netlify frontend + separate Node backend):
+# 1) Deploy this same project to a Node host (Render/Railway/VPS) for the API/server.
+# 2) Replace YOUR-BACKEND-URL below with your real backend URL (no trailing slash).
+#    Example: https://modern-crochet-api.onrender.com
+# 3) Redeploy on Netlify.
+# This proxies /api/* from Netlify to your backend so the full system works.
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR-BACKEND-URL/api/:splat"
+  status = 200
+  force = true
+
+# SPA fallback so React Router routes work on refresh/direct links.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
